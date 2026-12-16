@@ -18,11 +18,18 @@
 @import '../components/src/assets/spinner.css';
 @import '../components/src/assets/tabs.css';
 @import '../components/src/assets/asciidoc.css';
+@import '../components/src/assets/diagram.css';
 
 @source '../components';
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 
 @layer base {
+  /* App mirrors the theme onto <html>, so overscroll matches the page */
+  html,
+  body {
+    background-color: var(--surface-default);
+  }
+
   body {
     font-family: var(--font-sans);
   }

@@ -9,6 +9,7 @@
     "./components/*.css": "./dist/*.css",
     "./asciidoc": "./dist/components/src/asciidoc/index.js",
     "./capsize": "./dist/components/src/capsize/index.js",
+    "./diagram": "./dist/components/src/diagram/index.js",
     "./ascii-shader": "./dist/components/src/ascii-shader/index.js",
     "./ascii-shader/react": "./dist/components/src/ascii-shader/react.js",
     "./grid": "./dist/components/src/grid/index.js",
@@ -85,6 +86,7 @@
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-tabs": "^1.1.13",
     "classnames": "^2.5.1",
+    "pele": "^1.13.0",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "shiki": "^4.4.3"
   },

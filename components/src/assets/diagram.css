@@ -1,0 +1,477 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, you can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * Copyright Oxide Computer Company
+ */
+
+/* listing padding moves from the <pre> onto the container so a zoomed diagram
+   reaches the border; matches asciidoc.css, plus room up top for the source toggle */
+pre:has(> .pele-container) {
+  padding: 0;
+}
+pre > .pele-container {
+  padding: 1.75rem 1.25rem 1rem;
+
+  @media (min-width: 800px) {
+    padding: 2.5rem 1.75rem 1.5rem;
+  }
+}
+
+/* Pele diagrams; theme switches via tokens without re-rendering */
+.pele-container {
+  --pele-bg: var(--surface-default);
+  --pele-fg: var(--content-default);
+  --pele-muted: var(--content-secondary);
+  --pele-line: var(--content-quaternary);
+  /* nodes sit one step above the clusters that hold them */
+  --pele-surface: var(--surface-secondary);
+  --pele-surface-alt: var(--surface-raise);
+  --pele-border: var(--stroke-default);
+  --pele-accent: var(--content-accent);
+  --pele-critical: var(--content-destructive);
+  --pele-error: var(--content-error);
+
+  /* fixed hues rather than accent, which varies per colour theme; same order
+     as the console's metric charts */
+  --pele-series-1: var(--content-success);
+  --pele-series-2: var(--content-info);
+  --pele-series-3: var(--content-accent-alt);
+  --pele-series-4: var(--content-notice);
+  --pele-series-5: var(--content-destructive);
+  --pele-series-6: var(--content-info-tertiary);
+  --pele-series-7: var(--content-notice-tertiary);
+  --pele-series-8: var(--content-accent-alt-tertiary);
+
+  --pele-font: var(--font-sans);
+  --pele-font-mono: var(--font-mono);
+  /* SuisseIntl only ships 400/500; avoid faux bold */
+  --pele-title-weight: 500;
+  --pele-heading-weight: 500;
+  --pele-bold-weight: 500;
+  --pele-radius: var(--radius-sm);
+
+  /* bottom-right so zoom controls clear the Show Source button */
+  --pele-zoom-top: auto;
+  --pele-zoom-right: calc(var(--spacing) * 2);
+  --pele-zoom-bottom: calc(var(--spacing) * 2);
+  --pele-zoom-left: auto;
+
+  white-space: normal;
+
+  .pele-edge > path:not(.pele-marker) {
+    stroke-width: 1px;
+  }
+  .pele-edge-ends circle {
+    fill: var(--pele-line);
+    stroke: none;
+  }
+  .pele-edge-label text {
+    fill: var(--content-tertiary);
+  }
+  /* chip takes the colour beneath it; its stroke widens it by half the
+     stroke width on each side */
+  .pele-edge-label {
+    --label-bg: var(--pele-bg);
+  }
+  .pele-edge-label.pele-on-cluster {
+    --label-bg: var(--surface-raise);
+  }
+  .pele-edge-label rect {
+    fill: var(--label-bg);
+    stroke: var(--label-bg);
+    stroke-width: 12px;
+    stroke-linejoin: round;
+  }
+  .pele-cluster > rect:where(:not([fill*='--pele-series'])) {
+    fill-opacity: 1;
+    stroke: var(--stroke-secondary);
+  }
+  .pele-cluster-label {
+    fill: var(--content-secondary);
+  }
+
+  /* decisions are always purple, as in the reference diagrams */
+  .pele-shape-diam > polygon {
+    fill: var(--surface-accent-alt);
+    stroke: none;
+  }
+  .pele-shape-diam .pele-label {
+    fill: var(--content-accent-alt);
+  }
+
+  /* roles inferred from diagram structure (see diagram/roles.ts) */
+  .pele-role-optional > :is(rect, polygon, path) {
+    fill: none;
+    stroke: var(--stroke-tertiary);
+  }
+  .pele-role-optional .pele-label {
+    fill: var(--content-tertiary);
+  }
+  .pele-role-entry > :is(rect, polygon, path) {
+    fill: var(--surface-tertiary);
+  }
+
+  /* tones: inferred, authored `:::success` etc., or snapped classDef colours */
+  .success {
+    /* no --surface-success token, and light's --stroke-success-tertiary
+       uses the dark step; these match the other tones in each theme */
+    --tone-surface: var(--theme-success-200);
+    --tone-stroke: var(--stroke-success-tertiary);
+    --tone-content: var(--content-success);
+
+    [data-theme='light'] & {
+      --tone-surface: var(--theme-success-1200);
+      --tone-stroke: var(--theme-success-1000);
+    }
+  }
+  .destructive {
+    --tone-surface: var(--surface-destructive);
+    --tone-stroke: var(--stroke-destructive-tertiary);
+    --tone-content: var(--content-destructive);
+  }
+  .notice {
+    --tone-surface: var(--surface-notice);
+    --tone-stroke: var(--stroke-notice-tertiary);
+    --tone-content: var(--content-notice);
+  }
+  .info {
+    --tone-surface: var(--surface-info);
+    --tone-stroke: var(--stroke-info-tertiary);
+    --tone-content: var(--content-info);
+  }
+  .accent-alt {
+    --tone-surface: var(--surface-accent-alt);
+    --tone-stroke: var(--stroke-accent-alt-tertiary);
+    --tone-content: var(--content-accent-alt);
+  }
+  :is(.success, .destructive, .notice, .info, .accent-alt) {
+    > :is(rect, polygon, path) {
+      fill: var(--tone-surface);
+      stroke: var(--tone-stroke);
+    }
+    .pele-label {
+      fill: var(--tone-content);
+    }
+  }
+
+  /* sequence */
+  .pele-lifeline {
+    stroke: var(--stroke-default);
+  }
+  .pele-activation {
+    fill: var(--surface-tertiary);
+    stroke: none;
+  }
+  /* solid frames (see diagram/sequence.ts); kind tab and else-label chips one
+     step up */
+  .pele-frame {
+    > rect[fill='none'] {
+      fill: var(--surface-raise);
+    }
+    > rect[fill='var(--_bg)'] {
+      fill: var(--surface-raise);
+    }
+  }
+
+  /* notes in every diagram type; class notes are a path with a folded corner */
+  .pele-note :is(rect, path) {
+    fill: var(--surface-notice);
+    stroke: var(--stroke-notice-tertiary);
+  }
+  .pele-note .pele-label {
+    fill: var(--content-notice);
+  }
+
+  /* kanban: each column takes a series hue, cards stay neutral */
+  .pele-kanban {
+    .pele-column:nth-child(8n + 1 of .pele-column) {
+      --series: var(--pele-series-1);
+    }
+    .pele-column:nth-child(8n + 2 of .pele-column) {
+      --series: var(--pele-series-2);
+    }
+    .pele-column:nth-child(8n + 3 of .pele-column) {
+      --series: var(--pele-series-3);
+    }
+    .pele-column:nth-child(8n + 4 of .pele-column) {
+      --series: var(--pele-series-4);
+    }
+    .pele-column:nth-child(8n + 5 of .pele-column) {
+      --series: var(--pele-series-5);
+    }
+    .pele-column:nth-child(8n + 6 of .pele-column) {
+      --series: var(--pele-series-6);
+    }
+    .pele-column:nth-child(8n + 7 of .pele-column) {
+      --series: var(--pele-series-7);
+    }
+    .pele-column:nth-child(8n + 8 of .pele-column) {
+      --series: var(--pele-series-8);
+    }
+    .pele-column > rect {
+      fill: color-mix(in oklch, var(--series) 12%, transparent);
+      fill-opacity: 1;
+      stroke: color-mix(in oklch, var(--series) 35%, transparent);
+    }
+    .pele-column > .pele-cluster-label {
+      fill: var(--series);
+    }
+    .pele-column > .pele-count {
+      fill: color-mix(in oklch, var(--series) 60%, transparent);
+    }
+  }
+
+  /* treemap: sections read as clusters, leaves as tinted nodes */
+  .pele-treemap {
+    .pele-section > rect {
+      fill: var(--surface-raise);
+      fill-opacity: 0.35;
+      stroke: var(--stroke-secondary);
+    }
+    .pele-section > text:not(.pele-value) {
+      fill: var(--content-secondary);
+    }
+    .pele-leaf > rect {
+      fill: color-mix(in oklch, var(--series) 20%, transparent);
+      stroke: color-mix(in oklch, var(--series) 60%, transparent);
+    }
+    .pele-leaf > text {
+      fill: var(--series);
+    }
+    .pele-node > .pele-value {
+      fill: var(--content-tertiary);
+      font-family: var(--font-mono);
+    }
+  }
+}
+
+/* Charts, styled like the console's metrics: mono axis text, hairline axes,
+   tinted marks with a solid series-coloured edge */
+.pele-container
+  svg:is(
+    .pele-gantt,
+    .pele-gitGraph,
+    .pele-pie,
+    .pele-timeline,
+    .pele-sankey,
+    .pele-xychart,
+    .pele-treemap
+  ) {
+  /* --series is the colour of the nearest mark, so tints below can share it */
+  [fill*='--pele-series-1'],
+  [stroke*='--pele-series-1'],
+  :has(> [fill*='--pele-series-1']) {
+    --series: var(--pele-series-1);
+  }
+  [fill*='--pele-series-2'],
+  [stroke*='--pele-series-2'],
+  :has(> [fill*='--pele-series-2']) {
+    --series: var(--pele-series-2);
+  }
+  [fill*='--pele-series-3'],
+  [stroke*='--pele-series-3'],
+  :has(> [fill*='--pele-series-3']) {
+    --series: var(--pele-series-3);
+  }
+  [fill*='--pele-series-4'],
+  [stroke*='--pele-series-4'],
+  :has(> [fill*='--pele-series-4']) {
+    --series: var(--pele-series-4);
+  }
+  [fill*='--pele-series-5'],
+  [stroke*='--pele-series-5'],
+  :has(> [fill*='--pele-series-5']) {
+    --series: var(--pele-series-5);
+  }
+  [fill*='--pele-series-6'],
+  [stroke*='--pele-series-6'],
+  :has(> [fill*='--pele-series-6']) {
+    --series: var(--pele-series-6);
+  }
+  [fill*='--pele-series-7'],
+  [stroke*='--pele-series-7'],
+  :has(> [fill*='--pele-series-7']) {
+    --series: var(--pele-series-7);
+  }
+  [fill*='--pele-series-8'],
+  [stroke*='--pele-series-8'],
+  :has(> [fill*='--pele-series-8']) {
+    --series: var(--pele-series-8);
+  }
+
+  .pele-title {
+    fill: var(--content-default);
+  }
+
+  /* mono for values only, as in the console's axes; text that can hold words
+     stays sans with tabular figures */
+  :is(.pele-axis, .pele-data-labels, .pele-sankey-value, .pele-slice-labels) {
+    font-family: var(--font-mono);
+  }
+  :is(
+    .pele-axis-labels,
+    .pele-axis-titles,
+    .pele-point-labels,
+    .pele-commit-label,
+    .pele-tag
+  ) {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.pele-axis, .pele-axis-labels, .pele-axis-titles, .pele-sankey-value) {
+    fill: var(--content-tertiary);
+  }
+  :is(
+    .pele-data-labels,
+    .pele-point-labels,
+    .pele-slice-labels,
+    .pele-legend,
+    .pele-section-labels
+  ) {
+    fill: var(--content-secondary);
+  }
+  /* tinted marks with a solid series edge */
+  :is(.pele-legend-item rect, .pele-bars rect, .pele-slice) {
+    fill: color-mix(in oklch, var(--series) 24%, transparent);
+    stroke: var(--series);
+  }
+
+  /* gantt */
+  .pele-section[fill='var(--_s)'] {
+    fill: var(--surface-raise);
+  }
+  :is(.pele-grid path, path.pele-grid) {
+    stroke: var(--stroke-secondary);
+  }
+  .pele-grid path:not([stroke-dasharray]) {
+    stroke: var(--stroke-default);
+  }
+  .pele-task {
+    --task: var(--content-accent);
+  }
+  .pele-task.pele-crit {
+    --task: var(--content-destructive);
+  }
+  .pele-task.pele-done {
+    --task: var(--content-quaternary);
+  }
+  .pele-task > :is(rect, path, polygon) {
+    fill: color-mix(in oklch, var(--task) 20%, transparent);
+    fill-opacity: 1;
+    stroke: color-mix(in oklch, var(--task) 60%, transparent);
+    rx: 3px;
+  }
+  .pele-task.pele-active > :is(rect, path, polygon) {
+    stroke: var(--task);
+  }
+  .pele-task .pele-label {
+    fill: var(--content-secondary);
+  }
+  .pele-task .pele-label[fill='var(--_bg)'] {
+    fill: var(--task);
+  }
+  .pele-today path {
+    stroke-width: 1px;
+  }
+
+  /* xy chart, timeline */
+  path.pele-axis {
+    stroke: var(--stroke-default);
+  }
+  .pele-bars rect {
+    stroke-width: 1px;
+    rx: 2px;
+  }
+  .pele-line path {
+    stroke-width: 1.5px;
+  }
+  /* uPlot only shows points on hover */
+  .pele-line circle {
+    display: none;
+  }
+
+  /* pie: slices become a ring in diagram/pie.ts */
+  .pele-slices {
+    stroke: none;
+  }
+  .pele-slice {
+    stroke-width: 1px;
+  }
+
+  /* timeline */
+  &.pele-timeline {
+    .pele-section > rect {
+      fill: color-mix(in oklch, var(--series) 20%, transparent);
+      stroke: color-mix(in oklch, var(--series) 60%, transparent);
+    }
+    .pele-section > text {
+      fill: var(--series);
+    }
+    .pele-period > rect {
+      fill: color-mix(in oklch, var(--series) 8%, transparent);
+      stroke: color-mix(in oklch, var(--series) 30%, transparent);
+    }
+    .pele-period > text {
+      fill: var(--content-default);
+    }
+    .pele-event > rect {
+      fill: none;
+      stroke: var(--stroke-secondary);
+    }
+    .pele-event text {
+      fill: var(--content-secondary);
+    }
+    path.pele-edge {
+      stroke: var(--stroke-secondary);
+    }
+    .pele-marker {
+      fill: var(--stroke-default);
+    }
+  }
+
+  /* git graph */
+  .pele-branch > rect {
+    fill: color-mix(in oklch, var(--series) 20%, transparent);
+    stroke: color-mix(in oklch, var(--series) 60%, transparent);
+  }
+  .pele-branch .pele-label {
+    fill: var(--series);
+  }
+  /* mixed toward the background rather than faded, so crossings stay flat;
+     oklab so the hue doesn't drift toward the background's */
+  .pele-lane {
+    stroke: color-mix(in oklab, var(--series) 35%, var(--pele-bg));
+  }
+  .pele-edges path {
+    stroke: color-mix(in oklab, var(--series) 55%, var(--pele-bg));
+  }
+  .pele-edges {
+    stroke-width: 1.5px;
+  }
+  .pele-commit-label text {
+    fill: var(--content-tertiary);
+  }
+  .pele-tag {
+    fill: var(--content-secondary);
+  }
+  .pele-tag path {
+    fill: var(--surface-raise);
+    stroke: var(--stroke-secondary);
+  }
+  .pele-tag circle {
+    fill: var(--content-quaternary);
+  }
+
+  /* sankey */
+  .pele-sankey-links {
+    fill-opacity: 0.2;
+  }
+  .pele-sankey-link:hover {
+    fill-opacity: 0.4;
+  }
+  .pele-labels {
+    fill: var(--content-default);
+  }
+}
