@@ -5,18 +5,12 @@
  *
  * Copyright Oxide Computer Company
  */
+import { detectType } from 'pele/lazy'
+
 import { MermaidBlock } from './DiagramShowcase'
 // diagrams from design docs, with all text replaced by placeholder words;
 // structure, shapes, classes and line breaks are as written
 import diagrams from './doc-diagrams.json'
-
-const diagramType = (source: string) =>
-  source
-    .replace(/^---\n[\s\S]*?\n---\n/, '')
-    .split('\n')
-    .map((l) => l.trim())
-    .find((l) => l && !l.startsWith('%%'))
-    ?.split(/[\s;]/)[0]
 
 export function DocDiagramShowcase() {
   return (
@@ -28,7 +22,7 @@ export function DocDiagramShowcase() {
       {diagrams.map((d, i) => (
         <div key={i}>
           <h3 className="text-mono-sm text-secondary mb-2">
-            {i + 1}/{diagrams.length} · {diagramType(d.source)}
+            {i + 1}/{diagrams.length} · {detectType(d.source)}
           </h3>
           <MermaidBlock source={d.source} />
         </div>

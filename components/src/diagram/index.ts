@@ -6,9 +6,4 @@
  * Copyright Oxide Computer Company
  */
 
-export * from './Mermaid'
-export * from './authored'
-export * from './charts'
-export * from './edges'
-export * from './roles'
-export * from './shapes'
+export { Mermaid } from './Mermaid'

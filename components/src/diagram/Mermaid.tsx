@@ -6,17 +6,50 @@
  * Copyright Oxide Computer Company
  */
 
-import { detectType, load, mount, type Mounted } from 'pele/lazy'
+import {
+  detectType,
+  load,
+  mount,
+  parse,
+  type DiagramModel,
+  type DiagramType,
+  type Mounted,
+} from 'pele/lazy'
 import { memo, useEffect, useId, useRef, useState } from 'react'
 
 import { adoptAuthoredStyles } from './authored'
-import { decorateCharts } from './charts'
-import { decorateEdges } from './edges'
+import { decorateBlock } from './block'
+import { decorateEdges, GRAPHS } from './edges'
+import { decorateFlowchart } from './flowchart'
+import { decorateGit } from './git'
+import { decoratePie } from './pie'
+import { decorateRequirement } from './requirement'
 import { applyRoles, inferRoles } from './roles'
-import { decorateShapes } from './shapes'
+import { decorateSequence } from './sequence'
 
 // right-angle edges with rounded corners; per-diagram frontmatter still wins
 const config = { flowchart: { curve: 'step' } }
+
+// per-type fixes to Pele's SVG; run before decorateEdges, which reads the result
+const DECORATE: Partial<
+  Record<DiagramType, (svg: Element, model: DiagramModel | undefined) => void>
+> = {
+  flowchart: (svg, model) =>
+    decorateFlowchart(svg, model?.type === 'flowchart' ? model : undefined),
+  sequence: decorateSequence,
+  block: decorateBlock,
+  gitGraph: decorateGit,
+  pie: decoratePie,
+  requirement: decorateRequirement,
+}
+
+function tryParse(content: string) {
+  try {
+    return parse(content, { config })
+  } catch {
+    // mount() reports parse errors itself
+  }
+}
 
 // `highlighted` is Shiki output for the source view, e.g. a listing node's `content`
 export const Mermaid = memo(function Mermaid({
@@ -38,17 +71,19 @@ export const Mermaid = memo(function Mermaid({
     // mount only after load so a stale effect can't clear a newer mount
     load(detectType(content)).then(() => {
       if (cancelled) return
-      const roles = inferRoles(content, config)
+      const model = tryParse(content)
+      const roles = inferRoles(model)
       mounted = mount(el, content, {
         idPrefix,
         config,
         fontSize: 14,
-        onRender: () => {
-          adoptAuthoredStyles(el)
-          applyRoles(el, roles)
-          decorateShapes(el)
-          decorateEdges(el)
-          decorateCharts(el)
+        onRender: ({ type }) => {
+          const svg = el.querySelector('svg.pele')
+          if (!svg) return
+          adoptAuthoredStyles(svg)
+          applyRoles(svg, roles)
+          DECORATE[type]?.(svg, model)
+          if (GRAPHS.has(type)) decorateEdges(svg)
         },
       })
     })

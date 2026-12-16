@@ -6,14 +6,28 @@
  * Copyright Oxide Computer Company
  */
 
+/* listing padding moves from the <pre> onto the container so a zoomed diagram
+   reaches the border; matches asciidoc.css */
+pre:has(> .pele-container) {
+  padding: 0;
+}
+pre > .pele-container {
+  padding: 1rem 1.25rem;
+
+  @media (min-width: 800px) {
+    padding: 1.5rem 1.75rem;
+  }
+}
+
 /* Pele diagrams; theme switches via tokens without re-rendering */
 .pele-container {
   --pele-bg: var(--surface-default);
   --pele-fg: var(--content-default);
   --pele-muted: var(--content-secondary);
-  --pele-line: var(--content-tertiary);
-  --pele-surface: var(--surface-raise);
-  --pele-surface-alt: var(--surface-secondary);
+  --pele-line: var(--content-quaternary);
+  /* nodes sit one step above the clusters that hold them */
+  --pele-surface: var(--surface-secondary);
+  --pele-surface-alt: var(--surface-raise);
   --pele-border: var(--stroke-default);
   --pele-accent: var(--content-accent);
   --pele-critical: var(--content-destructive);
@@ -36,7 +50,7 @@
   --pele-title-weight: 500;
   --pele-heading-weight: 500;
   --pele-bold-weight: 500;
-  --pele-radius: var(--radius-md);
+  --pele-radius: var(--radius-sm);
 
   /* bottom-right so zoom controls clear the Show Source button */
   --pele-zoom-top: auto;
@@ -45,51 +59,16 @@
   --pele-zoom-left: auto;
 
   white-space: normal;
-}
 
-/* Pele's zoom lets the diagram run into its container's padding, so it clips
-   at the box edge. In a listing the padding is on the <pre>, outside the
-   container; move it onto the container so a zoomed diagram reaches the
-   border. Matches the pre padding in asciidoc.css. */
-pre:has(> .pele-container) {
-  padding: 0;
-}
-pre > .pele-container {
-  padding: 1rem 1.25rem;
-
-  @media (min-width: 800px) {
-    padding: 1.5rem 1.75rem;
-  }
-}
-
-/* Diagram look: muted lines, quiet labels, semantic node tags via `:::name` */
-.pele-container {
-  --pele-line: var(--content-quaternary);
-  --pele-border: var(--stroke-default);
-  --pele-radius: var(--radius-sm);
-
-  /* leave Pele's series colours (mindmap, timeline, treemap...) alone; :where
-     keeps specificity low so tones below still win */
-  .pele-node
-    > :is(rect, polygon, path, circle, ellipse):where(
-      :not([fill*='--pele-series'], [stroke*='--pele-series'])
-    ) {
-    fill: var(--surface-secondary);
-    stroke: var(--stroke-default);
-  }
-  /* bg-filled labels sit on a solid series fill */
-  .pele-node .pele-label:where(:not([fill='var(--_bg)'])) {
-    fill: var(--content-default);
-  }
   .pele-edge > path:not(.pele-marker) {
     stroke-width: 1px;
   }
-  .pele-edge-dots {
+  .pele-edge-ends circle {
     fill: var(--pele-line);
+    stroke: none;
   }
   .pele-edge-label text {
     fill: var(--content-tertiary);
-    font-size: 13px;
   }
   /* chip takes the colour beneath it; its stroke widens it by half the
      stroke width on each side */
@@ -105,9 +84,7 @@ pre > .pele-container {
     stroke-width: 12px;
     stroke-linejoin: round;
   }
-  /* one step below the nodes they hold, so nesting reads without competing */
   .pele-cluster > rect:where(:not([fill*='--pele-series'])) {
-    fill: var(--surface-raise);
     fill-opacity: 1;
     stroke: var(--stroke-secondary);
   }
@@ -136,14 +113,14 @@ pre > .pele-container {
     fill: var(--surface-tertiary);
   }
 
-  /* tones: inferred, or authored `:::success` etc. for domain state */
-  :is(.success, .pele-role-good, .pele-role-focus) {
+  /* tones: inferred, authored `:::success` etc., or snapped classDef colours */
+  .success {
     /* no --surface-success token; 200 is the step the other surfaces use */
     --tone-surface: var(--theme-success-200);
     --tone-stroke: var(--stroke-success-tertiary);
     --tone-content: var(--content-success);
   }
-  :is(.destructive, .pele-role-bad) {
+  .destructive {
     --tone-surface: var(--surface-destructive);
     --tone-stroke: var(--stroke-destructive-tertiary);
     --tone-content: var(--content-destructive);
@@ -163,16 +140,7 @@ pre > .pele-container {
     --tone-stroke: var(--stroke-accent-alt-tertiary);
     --tone-content: var(--content-accent-alt);
   }
-  :is(
-    .success,
-    .destructive,
-    .notice,
-    .info,
-    .accent-alt,
-    .pele-role-good,
-    .pele-role-bad,
-    .pele-role-focus
-  ) {
+  :is(.success, .destructive, .notice, .info, .accent-alt) {
     > :is(rect, polygon, path) {
       fill: var(--tone-surface);
       stroke: var(--tone-stroke);
@@ -190,15 +158,11 @@ pre > .pele-container {
     fill: var(--surface-tertiary);
     stroke: none;
   }
-  /* solid frames cover the lifelines; activation bars are lifted above them
-     (see diagram/shapes.ts). The kind tab sits a step above the frame, and
-     the chips behind else labels match it */
+  /* solid frames (see diagram/sequence.ts); kind tab and else-label chips one
+     step up */
   .pele-frame {
     > rect[fill='none'] {
       fill: var(--surface-raise);
-    }
-    > rect[fill='var(--_s)'] {
-      fill: var(--surface-secondary);
     }
     > rect[fill='var(--_bg)'] {
       fill: var(--surface-raise);
@@ -269,12 +233,10 @@ pre > .pele-container {
     }
     .pele-leaf > text {
       fill: var(--series);
-      font-size: 14px;
     }
     .pele-node > .pele-value {
       fill: var(--content-tertiary);
       font-family: var(--font-mono);
-      font-size: 11px;
     }
   }
 }
@@ -335,15 +297,12 @@ pre > .pele-container {
 
   .pele-title {
     fill: var(--content-default);
-    font-size: 14px;
   }
 
-  /* mono only for values, as in the console's uPlot axes; anything that can
-     hold words (categories, axis titles, point names, commit ids, tags) stays
-     sans with tabular figures so numbers still line up */
+  /* mono for values only, as in the console's axes; text that can hold words
+     stays sans with tabular figures */
   :is(.pele-axis, .pele-data-labels, .pele-sankey-value, .pele-slice-labels) {
     font-family: var(--font-mono);
-    font-size: 11px;
   }
   :is(
     .pele-axis-labels,
@@ -353,22 +312,22 @@ pre > .pele-container {
     .pele-tag
   ) {
     font-family: var(--font-sans);
-    font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
   :is(.pele-axis, .pele-axis-labels, .pele-axis-titles, .pele-sankey-value) {
     fill: var(--content-tertiary);
   }
-  :is(.pele-data-labels, .pele-point-labels, .pele-slice-labels) {
+  :is(
+    .pele-data-labels,
+    .pele-point-labels,
+    .pele-slice-labels,
+    .pele-legend,
+    .pele-section-labels
+  ) {
     fill: var(--content-secondary);
   }
-  :is(.pele-legend, .pele-labels, .pele-section-labels) {
-    fill: var(--content-secondary);
-  }
-  .pele-legend {
-    font-size: 13px;
-  }
-  .pele-legend-item rect {
+  /* tinted marks with a solid series edge */
+  :is(.pele-legend-item rect, .pele-bars rect, .pele-slice) {
     fill: color-mix(in oklch, var(--series) 24%, transparent);
     stroke: var(--series);
   }
@@ -377,7 +336,7 @@ pre > .pele-container {
   .pele-section[fill='var(--_s)'] {
     fill: var(--surface-raise);
   }
-  .pele-grid path {
+  :is(.pele-grid path, path.pele-grid) {
     stroke: var(--stroke-secondary);
   }
   .pele-grid path:not([stroke-dasharray]) {
@@ -411,16 +370,11 @@ pre > .pele-container {
     stroke-width: 1px;
   }
 
-  /* xy chart */
-  path.pele-grid {
-    stroke: var(--stroke-secondary);
-  }
+  /* xy chart, timeline */
   path.pele-axis {
     stroke: var(--stroke-default);
   }
   .pele-bars rect {
-    fill: color-mix(in oklch, var(--series) 24%, transparent);
-    stroke: var(--series);
     stroke-width: 1px;
     rx: 2px;
   }
@@ -432,13 +386,11 @@ pre > .pele-container {
     display: none;
   }
 
-  /* pie: slices become a ring in charts.ts, like the console's RoundedSector */
+  /* pie: slices become a ring in diagram/pie.ts */
   .pele-slices {
     stroke: none;
   }
   .pele-slice {
-    fill: color-mix(in oklch, var(--series) 24%, transparent);
-    stroke: var(--series);
     stroke-width: 1px;
   }
 
@@ -450,7 +402,6 @@ pre > .pele-container {
     }
     .pele-section > text {
       fill: var(--series);
-      font-size: 14px;
     }
     .pele-period > rect {
       fill: color-mix(in oklch, var(--series) 8%, transparent);
@@ -458,7 +409,6 @@ pre > .pele-container {
     }
     .pele-period > text {
       fill: var(--content-default);
-      font-size: 14px;
     }
     .pele-event > rect {
       fill: none;
@@ -466,13 +416,9 @@ pre > .pele-container {
     }
     .pele-event text {
       fill: var(--content-secondary);
-      font-size: 13px;
     }
     path.pele-edge {
       stroke: var(--stroke-secondary);
-    }
-    path.pele-axis {
-      stroke: var(--stroke-default);
     }
     .pele-marker {
       fill: var(--stroke-default);
@@ -486,8 +432,6 @@ pre > .pele-container {
   }
   .pele-branch .pele-label {
     fill: var(--series);
-    font-family: var(--font-mono);
-    font-size: 12px;
   }
   /* mixed toward the background rather than faded, so crossings stay flat;
      oklab so the hue doesn't drift toward the background's */

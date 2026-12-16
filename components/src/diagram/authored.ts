@@ -6,12 +6,10 @@
  * Copyright Oxide Computer Company
  */
 
-// Pele writes `classDef` and `style` colours inline, where they beat the
-// theme. Diagrams written for stock Mermaid pick arbitrary hexes, so snap each
-// styled node or cluster to the nearest tone in diagram.css and drop the
-// inline colour. Transparent and `none` survive: they hide a box on purpose.
+// Snap inline `classDef`/`style` colours to the nearest diagram.css tone and
+// drop them; transparent and `none` are kept
 
-export type Tone = 'destructive' | 'notice' | 'success' | 'info' | 'accent-alt'
+type Tone = 'destructive' | 'notice' | 'success' | 'info' | 'accent-alt'
 
 const COLOR_PROPS = ['fill', 'stroke', 'color'] as const
 // below this HSL saturation a colour reads as grey and takes the neutral look
@@ -26,8 +24,7 @@ function hueOf(value: string): [number, number] | undefined {
   // an unparseable value leaves fillStyle unchanged, so start from a sentinel
   ctx.fillStyle = '#000001'
   ctx.fillStyle = value
-  // opaque colours read back as #rrggbb, translucent ones as rgba(r, g, b, a);
-  // alpha doesn't change the hue, so drop it
+  // reads back as #rrggbb or rgba(); alpha is ignored
   const read = ctx.fillStyle
   if (read === '#000001' && value !== '#000001') return
   const hex = read.match(/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i)
@@ -40,15 +37,14 @@ function hueOf(value: string): [number, number] | undefined {
   const max = Math.max(r, g, b)
   const min = Math.min(r, g, b)
   const d = max - min
-  const l = (max + min) / 2
-  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1))
   if (d === 0) return [0, 0]
+  const s = d / (1 - Math.abs(max + min - 1))
   const h =
     max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
   return [h * 60, s]
 }
 
-export function toneFor(value: string): Tone | undefined {
+function toneFor(value: string): Tone | undefined {
   const hs = hueOf(value)
   if (!hs || hs[1] < MIN_SATURATION) return
   const h = hs[0]
@@ -62,12 +58,16 @@ export function toneFor(value: string): Tone | undefined {
 const KEEP = /^(transparent|none)$/i
 export const AUTHORED = 'pele-authored'
 
-export function adoptAuthoredStyles(el: HTMLElement) {
-  for (const group of el.querySelectorAll('.pele-node, .pele-cluster')) {
-    // the group's own shapes and labels, not those of nested nodes
-    const styled = [...group.querySelectorAll<SVGElement>('[style]')].filter(
-      (s) => s.closest('.pele-node, .pele-cluster') === group,
-    )
+export function adoptAuthoredStyles(svg: Element) {
+  // each styled element belongs to its nearest node or cluster
+  const groups = new Map<Element, SVGElement[]>()
+  for (const s of svg.querySelectorAll<SVGElement>(
+    ':is(.pele-node, .pele-cluster) [style]',
+  )) {
+    const group = s.closest('.pele-node, .pele-cluster')
+    if (group) groups.set(group, [...(groups.get(group) ?? []), s])
+  }
+  for (const [group, styled] of groups) {
     let tone: Tone | undefined
     let authored = false
     // fill names the tone if it has one; otherwise the border, then the text
@@ -82,7 +82,6 @@ export function adoptAuthoredStyles(el: HTMLElement) {
       }
     }
     if (!authored) continue
-    // the author chose this node's look, so applyRoles leaves it alone
     group.classList.add(AUTHORED)
     if (tone) group.classList.add(tone)
   }
