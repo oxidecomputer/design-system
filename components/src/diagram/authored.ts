@@ -9,7 +9,7 @@
 // Snap inline `classDef`/`style` colours to the nearest diagram.css tone and
 // drop them; transparent and `none` are kept
 
-type Tone = 'destructive' | 'notice' | 'success' | 'info' | 'accent-alt'
+export type Tone = 'destructive' | 'notice' | 'success' | 'info' | 'accent-alt'
 
 const COLOR_PROPS = ['fill', 'stroke', 'color'] as const
 // below this HSL saturation a colour reads as grey and takes the neutral look
@@ -44,7 +44,7 @@ function hueOf(value: string): [number, number] | undefined {
   return [h * 60, s]
 }
 
-function toneFor(value: string): Tone | undefined {
+export function toneFor(value: string): Tone | undefined {
   const hs = hueOf(value)
   if (!hs || hs[1] < MIN_SATURATION) return
   const h = hs[0]
@@ -83,6 +83,14 @@ export function adoptAuthoredStyles(svg: Element) {
     }
     if (!authored) continue
     group.classList.add(AUTHORED)
-    if (tone) group.classList.add(tone)
+    if (!tone) continue
+    group.classList.add(tone)
+    // a cluster's title is drawn in a separate layer; its halo takes the tone too
+    const id = group.getAttribute('data-id')
+    if (group.classList.contains('pele-cluster') && id) {
+      svg
+        .querySelector(`.pele-cluster-title[data-id="${CSS.escape(id)}"]`)
+        ?.classList.add(tone)
+    }
   }
 }

@@ -26,6 +26,7 @@ import { decoratePie } from './pie'
 import { decorateRequirement } from './requirement'
 import { applyRoles, inferRoles } from './roles'
 import { decorateSequence } from './sequence'
+import { decorateState } from './state'
 
 // right-angle edges with rounded corners; per-diagram frontmatter still wins
 const config = { flowchart: { curve: 'step' } }
@@ -37,6 +38,7 @@ const DECORATE: Partial<
   flowchart: (svg, model) =>
     decorateFlowchart(svg, model?.type === 'flowchart' ? model : undefined),
   sequence: decorateSequence,
+  state: (svg, model) => decorateState(svg, model?.type === 'state' ? model : undefined),
   block: decorateBlock,
   gitGraph: decorateGit,
   pie: decoratePie,
@@ -51,13 +53,16 @@ function tryParse(content: string) {
   }
 }
 
-// `highlighted` is Shiki output for the source view, e.g. a listing node's `content`
+// `highlighted` is Shiki output for the source view, e.g. a listing node's `content`;
+// `sourceToggle={false}` hides the button that switches to that view
 export const Mermaid = memo(function Mermaid({
   content,
   highlighted,
+  sourceToggle = true,
 }: {
   content: string
   highlighted?: string
+  sourceToggle?: boolean
 }) {
   const [showSource, setShowSource] = useState(false)
   const idPrefix = `mermaid-${useId().replace(/:/g, '_')}-`
@@ -77,6 +82,9 @@ export const Mermaid = memo(function Mermaid({
         idPrefix,
         config,
         fontSize: 14,
+        // a diagram wider than its container at any width tries the other
+        // direction and keeps it if narrower, rather than shrinking its text
+        directionBreakpoint: Infinity,
         onRender: ({ type }) => {
           const svg = el.querySelector('svg.pele')
           if (!svg) return
@@ -95,13 +103,15 @@ export const Mermaid = memo(function Mermaid({
 
   return (
     <>
-      <button
-        className="text-mono-xs text-tertiary absolute top-2 right-2"
-        onClick={() => setShowSource(!showSource)}
-      >
-        {showSource ? 'Hide' : 'Show'} Source <span className="text-quaternary">|</span>{' '}
-        Mermaid
-      </button>
+      {sourceToggle && (
+        <button
+          className="text-mono-xs text-tertiary absolute top-2 right-2"
+          onClick={() => setShowSource(!showSource)}
+        >
+          {showSource ? 'Hide' : 'Show'} Source <span className="text-quaternary">|</span>{' '}
+          Mermaid
+        </button>
+      )}
       {!showSource ? (
         <code ref={ref} className="pele-container block w-full" />
       ) : highlighted ? (

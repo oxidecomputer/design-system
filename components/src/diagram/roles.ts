@@ -8,12 +8,12 @@
 
 import type { DiagramModel, FlowchartModel, SequenceModel } from 'pele/lazy'
 
-import { AUTHORED } from './authored'
+import { AUTHORED, toneFor, type Tone } from './authored'
 
 // Infer node roles from diagram structure so authors write plain Mermaid.
 // Each role is a class styled in diagram.css; nodes with a `:::class` or
 // authored colours are left alone.
-type Role = 'pele-role-entry' | 'pele-role-optional' | 'success' | 'destructive'
+type Role = 'pele-role-entry' | 'pele-role-optional' | Tone
 type Roles = Map<string, Role>
 
 const GOOD =
@@ -68,10 +68,17 @@ function flowchartRoles(model: FlowchartModel): Roles {
   return roles
 }
 
-// participants grouped in a `box` are the system the diagram is about
+// a `box` colour tints the participants in it; with no colours, the first box
+// is the system the diagram is about
 function sequenceRoles(model: SequenceModel): Roles {
   const roles: Roles = new Map()
-  for (const [key, actor] of model.actors) if (actor.box) roles.set(key, 'success')
+  const tones = new Map(model.boxes.map((b) => [b, toneFor(b.fill)]))
+  const coloured = [...tones.values()].some(Boolean)
+  for (const [key, { box }] of model.actors) {
+    if (!box) continue
+    const role = coloured ? tones.get(box) : box === model.boxes[0] ? 'success' : undefined
+    if (role) roles.set(key, role)
+  }
   return roles
 }
 

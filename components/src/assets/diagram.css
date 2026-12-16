@@ -7,15 +7,23 @@
  */
 
 /* listing padding moves from the <pre> onto the container so a zoomed diagram
-   reaches the border; matches asciidoc.css, plus room up top for the source toggle */
+   reaches the border; matches asciidoc.css */
 pre:has(> .pele-container) {
   padding: 0;
 }
 pre > .pele-container {
-  padding: 1.75rem 1.25rem 1rem;
+  padding: 1rem 1.25rem;
 
   @media (min-width: 800px) {
-    padding: 2.5rem 1.75rem 1.5rem;
+    padding: 1.5rem 1.75rem;
+  }
+}
+/* room up top for the source toggle */
+pre:has(> button) > .pele-container {
+  padding-top: 1.75rem;
+
+  @media (min-width: 800px) {
+    padding-top: 2.5rem;
   }
 }
 
@@ -84,12 +92,29 @@ pre > .pele-container {
     stroke-width: 12px;
     stroke-linejoin: round;
   }
+  /* sequence labels sit 6px above their message line */
+  .pele-sequence .pele-edge-label rect {
+    stroke-width: 6px;
+  }
   .pele-cluster > rect:where(:not([fill*='--pele-series'])) {
     fill-opacity: 1;
     stroke: var(--stroke-secondary);
   }
   .pele-cluster-label {
     fill: var(--content-secondary);
+  }
+  /* the halo masking edges behind a title matches the opaque cluster fill */
+  .pele-cluster-title > text:not(.pele-cluster-label) {
+    stroke: var(--_a);
+  }
+  .pele-cluster-title:is(.success, .destructive, .notice, .info, .accent-alt)
+    > text:not(.pele-cluster-label) {
+    stroke: var(--tone-surface);
+  }
+
+  /* lines after a markdown **title** are detail; opacity keeps a tone's hue */
+  .pele-label tspan[font-weight] ~ tspan:not([font-weight]) {
+    fill-opacity: 0.6;
   }
 
   /* decisions are always purple, as in the reference diagrams */
