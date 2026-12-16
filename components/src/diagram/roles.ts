@@ -8,9 +8,12 @@
 
 import { parse, type FlowchartModel, type SequenceModel } from 'pele/lazy'
 
+import { AUTHORED } from './authored'
+
 // Infers node roles from diagram structure so authors write plain Mermaid.
 // Roles map to `.pele-role-*` classes styled in diagram.css; a node with an
-// authored `:::class` is left alone.
+// authored `:::class`, or colours set with `style` or `classDef` (see
+// authored.ts), is left alone.
 export type Role = 'entry' | 'good' | 'bad' | 'optional' | 'focus'
 export type Roles = Map<string, Role>
 
@@ -89,6 +92,7 @@ export function inferRoles(content: string, config: ParseConfig): Roles {
 export function applyRoles(el: HTMLElement, roles: Roles) {
   for (const [id, role] of roles) {
     for (const node of el.querySelectorAll(`.pele-node[data-id="${CSS.escape(id)}"]`)) {
+      if (node.classList.contains(AUTHORED)) continue
       node.classList.add(`pele-role-${role}`)
     }
   }

@@ -24,6 +24,12 @@
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 
 @layer base {
+  /* App mirrors the theme onto <html>, so overscroll matches the page */
+  html,
+  body {
+    background-color: var(--surface-default);
+  }
+
   body {
     font-family: var(--font-sans);
   }

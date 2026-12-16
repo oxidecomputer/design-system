@@ -14,6 +14,7 @@ export function PeleExamplesShowcase() {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-16 p-8">
+      <h1 className="text-sans-2xl text-raise">Pele examples</h1>
       <p className="text-sans-md text-secondary">
         {examples.length} examples from{' '}
         <a href="https://pele.run/examples" className="underline">

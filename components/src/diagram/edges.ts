@@ -46,11 +46,50 @@ function tightenCorners(d: string) {
   return out
 }
 
-// flowchart only: tighter corners, and a dot where a one-way edge leaves its
-// source, drawn in a top layer so nodes don't cover it
+// node-and-edge diagrams; sequence messages and chart lines are left alone
+const GRAPHS = [
+  'flowchart',
+  'state',
+  'swimlane',
+  'agentflow',
+  'architecture',
+  'class',
+  'requirement',
+  'usecase',
+]
+  .map((t) => `svg.pele-${t}`)
+  .join(',')
+
+const num = (el: Element, attr: string) => Number(el.getAttribute(attr))
+
+// Pele fills label chips with the page background; a label sitting on a
+// cluster should take the cluster's fill instead. Cluster and label rects
+// share the SVG's coordinates, so compare the label's centre with each box.
+function markLabelsOnClusters(svg: Element) {
+  const boxes = [...svg.querySelectorAll('.pele-cluster > rect')].map((r) => ({
+    x: num(r, 'x'),
+    y: num(r, 'y'),
+    w: num(r, 'width'),
+    h: num(r, 'height'),
+  }))
+  if (!boxes.length) return
+  for (const label of svg.querySelectorAll('.pele-edge-label')) {
+    const r = label.querySelector('rect')
+    if (!r) continue
+    const cx = num(r, 'x') + num(r, 'width') / 2
+    const cy = num(r, 'y') + num(r, 'height') / 2
+    if (boxes.some((b) => cx > b.x && cx < b.x + b.w && cy > b.y && cy < b.y + b.h)) {
+      label.classList.add('pele-on-cluster')
+    }
+  }
+}
+
+// tighter corners, a dot where a one-way edge leaves its source (drawn in a
+// top layer so nodes don't cover it), and label chips that match what's under them
 export function decorateEdges(el: HTMLElement) {
-  const svg = el.querySelector('svg.pele-flowchart')
+  const svg = el.querySelector(GRAPHS)
   if (!svg) return
+  markLabelsOnClusters(svg)
   const dots = document.createElementNS(SVG_NS, 'g')
   dots.setAttribute('class', 'pele-edge-dots')
   // edges fanning out of one port start a few px apart; one dot covers them
@@ -60,10 +99,20 @@ export function decorateEdges(el: HTMLElement) {
     const d = path?.getAttribute('d')
     if (!path || !d) continue
     if (d.includes('Q')) path.setAttribute('d', tightenCorners(d))
-    if (edge.querySelectorAll('.pele-marker').length !== 1) continue
-    const m = d.match(/^M\s*(-?[\d.]+)[ ,]\s*(-?[\d.]+)/)
-    if (!m) continue
-    const [x, y] = [Number(m[1]), Number(m[2])]
+    const markers = edge.querySelectorAll('.pele-marker')
+    if (markers.length !== 1) continue
+    const nums = d.match(/-?[\d.]+/g)?.map(Number) ?? []
+    const marker = markers[0]
+      .getAttribute('d')
+      ?.match(/-?[\d.]+/g)
+      ?.map(Number)
+    if (nums.length < 4 || !marker) continue
+    const end: Pt = [nums[nums.length - 2], nums[nums.length - 1]]
+    const near = (p: Pt) => Math.hypot(p[0] - marker[0], p[1] - marker[1])
+    // class relations draw from the arrowhead and stop short of the source
+    // box, so a dot there would float; only mark edges drawn source-first
+    const [x, y] = [nums[0], nums[1]]
+    if (near([x, y]) < near(end)) continue
     if (placed.some(([px, py]) => Math.hypot(px - x, py - y) < DOT_RADIUS * 3)) continue
     placed.push([x, y])
     const dot = document.createElementNS(SVG_NS, 'circle')
@@ -72,5 +121,7 @@ export function decorateEdges(el: HTMLElement) {
     dot.setAttribute('r', `${DOT_RADIUS}`)
     dots.append(dot)
   }
-  svg.append(dots)
+  // beside the edges layer, so a wrapper transform (architecture) applies to both
+  const layer = svg.querySelector('.pele-edges')?.parentElement ?? svg
+  layer.append(dots)
 }

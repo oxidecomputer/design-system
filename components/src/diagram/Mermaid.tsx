@@ -9,8 +9,11 @@
 import { detectType, load, mount, type Mounted } from 'pele/lazy'
 import { memo, useEffect, useId, useRef, useState } from 'react'
 
+import { adoptAuthoredStyles } from './authored'
+import { decorateCharts } from './charts'
 import { decorateEdges } from './edges'
 import { applyRoles, inferRoles } from './roles'
+import { decorateShapes } from './shapes'
 
 // right-angle edges with rounded corners; per-diagram frontmatter still wins
 const config = { flowchart: { curve: 'step' } }
@@ -41,8 +44,11 @@ export const Mermaid = memo(function Mermaid({
         config,
         fontSize: 14,
         onRender: () => {
+          adoptAuthoredStyles(el)
           applyRoles(el, roles)
+          decorateShapes(el)
           decorateEdges(el)
+          decorateCharts(el)
         },
       })
     })

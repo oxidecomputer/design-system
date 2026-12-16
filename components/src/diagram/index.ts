@@ -7,5 +7,8 @@
  */
 
 export * from './Mermaid'
+export * from './authored'
+export * from './charts'
 export * from './edges'
 export * from './roles'
+export * from './shapes'

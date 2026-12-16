@@ -132,29 +132,6 @@ const diagrams: { title: string; source: string }[] = [
   K1000 --> S0`,
   },
   {
-    title: 'Index aligned',
-    source: `flowchart TB
-  subgraph keys [" "]
-    K0["key=0<br>index=0"]
-    K1["key=1<br>index=1"]
-    K2["key=2<br>index=2"]
-    K3["key=3<br>index=3"]
-    K4["key=4<br>index=4"]
-  end
-  subgraph slots [" "]
-    S0["[0]<br>Occupied(key=0)"]:::success
-    S1["[1]<br>Occupied(key=1)"]:::success
-    S2["[2]<br>Occupied(key=2)"]:::success
-    S3["[3]<br>Occupied(key=3)"]:::success
-    S4["[4]<br>Occupied(key=4)"]:::success
-  end
-  K0 --> S0
-  K1 --> S1
-  K2 --> S2
-  K3 --> S3
-  K4 --> S4`,
-  },
-  {
     title: 'Free list',
     source: `flowchart TB
   subgraph hashes [" "]
@@ -251,7 +228,7 @@ const diagrams: { title: string; source: string }[] = [
   },
 ]
 
-// same markup the RFD site's Listing renders around Mermaid
+// same markup the docs site's Listing renders around Mermaid
 export function MermaidBlock({ source }: { source: string }) {
   const [highlighted, setHighlighted] = useState<string>()
   useEffect(() => {
@@ -281,6 +258,7 @@ export function MermaidBlock({ source }: { source: string }) {
 export function DiagramShowcase() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-12 p-8">
+      <h1 className="text-sans-2xl text-raise">Reference diagrams</h1>
       {diagrams.map((d) => (
         <section key={d.title}>
           <h2 className="text-mono-sm text-secondary mb-2">{d.title}</h2>

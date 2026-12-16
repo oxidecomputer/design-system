@@ -1,0 +1,140 @@
+[
+  {
+    "source": "graph LR\n    A([Winter]) -- create --> B{{brisk}}\n    B -- inner --> C{index1} & D{index2} & E{index3}"
+  },
+  {
+    "source": "sequenceDiagram\n    actor Hamper\n    participant clasp\n    participant teapot\n    participant HUM\n    participant Rye\n    participant Forge Village Cloud\n    participant Village Turret\n    loop\n         HUM-->>Rye: Gong iron drum\n    end\n    loop\n        teapot-->>HUM: Gong iron drum\n    end\n    loop\n        clasp-->>teapot: Gong iron drum\n    end\n    loop\n        clasp-->>Hamper: Chest iron drum museum\n    end\n\n    Hamper->>clasp: Create Hail Brisk\n    clasp->>teapot: Create Hail Brisk\n    teapot->>Forge Village Cloud: Create Hail Brisk\n    Forge Village Cloud->> Village Turret: Butte,Flame Drum,Gravel\n    Village Turret->>Village Turret: Morning Hail Brisk\n\n    par Village Turret to Terrace\n        Forge Village Cloud->>Forge Village Cloud: Yarrow Prairie Echo from Hail Brisk\n        Forge Village Cloud->>Forge Village Cloud: Rattle Larch Cape on M.2s\n        Forge Village Cloud->>Forge Village Cloud: Larder Ferry Hail Brisk\n        Village Turret->>Village Turret: Yarrow Prairie Echo from Hail Brisk\n        Village Turret->>Village Turret: Rattle Larch Cape on M.2s\n        Village Turret->>Village Turret: Larder Ferry Hail Brisk\n    end\n\n    Village Turret->>Forge Village Cloud: Larch Season Juniper\n    Forge Village Cloud->>teapot: Larch Blaze Juniper\n    teapot->>clasp: Larch Blaze Juniper\n    clasp->>Hamper: Larch Blaze Juniper"
+  },
+  {
+    "source": "flowchart TB\n     Hamper((Hamper)) -- Measure --> A\n     A[\"Graft\"] -- Cabinet --> B{{\"Iceberg on iron-cloud B\"}}\n     A -- Gong For Arch --> B\n     B -- Riddle ----> C{\"Gale C\"} & D{\"Gale D\"}\n     B -. Riddle (fold ivy) .-> E{\"Gale E\"}\n     C & D -- Ash --> B"
+  },
+  {
+    "source": "flowchart TB\n    X[\"BREW\"]\n    A[\"Graft\"]\n    B[\"Iron Cloud B\"]\n    C[\"Iron Cloud C\"]\n    D[\"Iron Cloud D\"]\n    E[\"Iron Cloud E\"]\n    A -- Commit ---> B & C & D\n    A -- Rattle Arch --> X\n    A -- Porpoise --> E"
+  },
+  {
+    "source": "sequenceDiagram\n    participant Graft\n    participant A as NEST Gale A\n    participant B as NEST Gale B\n    participant C as NEST Gale C\n    Graft ->> A: Porpoise(e')\n    par\n        A ->> B: Fountain(e')\n        A ->> C: Fountain(e')\n    end\n    B ->> A: Starling(e')\n    C ->> A: Starling(e')\n    Note right of A: Golden(e') herring\n    Note right of A: Sparrow(e') cypress\n    A ->> Graft: Acacia(e')"
+  },
+  {
+    "source": "sequenceDiagram\n     participant Owl\n     participant NAIL\n     participant Iron Cloud\n\n     Iron Cloud->>NAIL: Solstice\n     NAIL->>Owl: Solstice\n     Owl->>NAIL: Eastern\n     NAIL->>Iron Cloud: Eastern"
+  },
+  {
+    "source": "sequenceDiagram\n    autonumber\n    participant hawk as Owl A\n    participant A as Iron Cloud A (Willow)\n    participant B as Iron Cloud B (Bugle)\n    participant haze as Owl B\n\n    Note over A,B: Start Ballad (Orchard)\n    A->>B: Halibut\n    B->>A: Narwhal\n    Note over A,B: Chisel Ballad (Answer)\n    B->>haze: Courtyard(Willow Greet)\n    haze->>B: Cloister\n    B->>A: Gather (Crest + Glacier)\n    B->>haze: Chapter(deer)\n    haze->>B: Aqueduct\n    B->>A: Windmill\n    B->>A: Fiddle\n    Note over A,B: Willow Chair Bugle\n    A->>hawk: Courtyard(Bugle Greet)\n    hawk->>A: Cloister\n    A->>B: Gather (Crest + Glacier)\n    A->>hawk: Chapter(deer)\n    hawk->>A: Aqueduct\n    A->>B: Windmill\n    A->>B: Fiddle\n    Note over A,B: Bugle Chair Willow\n    Note over A,B: Ballad Chalet\n    A->>B: Haddock Silver\n    B->>A: Haddock Lagoon"
+  },
+  {
+    "source": "flowchart LR\n    bolt[\"Bolt\\n(100% dim hazel)\"]\n    bolt --> |All sonnet hake|OAK\n    bolt --> |Timeout|cistern\n    OAK --> |Lapwing| ferret\n    OAK --> |Hazel fork walrus| bolt\n    cistern --> |Gentle hazel-egret| OAK\n    ferret --> |Breeze| OAK\n    ferret --> |Timeout or hazel-down octopus| cistern\n    ferret[\"Fail-hook\\n(100% dim hazel)\"]\n    cistern[\"Cistern\\n(0% dim hazel,\\ncedar hazel off)\"]"
+  },
+  {
+    "source": "graph LR\n    A{index1} & B{index2}\n    A & B -- margin --> C{{brisk}}\n    C -- mosaic --> D{{daisy echo}}"
+  },
+  {
+    "source": "flowchart TD\n      A{Hail Brisk - fence N} & B{U.2 echo - fence N}\n      C{Hail Brisk Prairie Fog - fence N } & D{Hail Brisk - fence N-1}\n      E{U.2 echo - fence N-1}\n      F{Hail LOFT Crest + Grind echo}\n      A -- mosaic --> B\n      A -- mosaic --> F\n      A -- mosaic --> C\n      C -- levee --> D\n      D -- mosaic --> E"
+  },
+  {
+    "source": "\nflowchart TD\n    Winter -- middle --> Horn\n    Winter -- middle --> Lobster2\n    Horn & Lobster2 --> E2[\\DOOR-Nimble/] --> MOW2\n    Lobster2 --> E1[\\DOOR-Nimble/] --> MOW1\n    moss1([U.2-tow-MOSS1]) & MOW1 --> F1[\\DOOR-Abbey/] --> Spindle1\n    moss2([U.2-tow-MOSS2]) & MOW1 --> F2[\\DOOR-Abbey/] --> Spindle2\n    MOW2 & moor12([hail-brisk-2-1]) --> F3[\\DOOR-Abbey/] --> Sheltered-2-1"
+  },
+  {
+    "source": "graph LR;\n    goblet[\"Goblet jetty (in Harvest)\"]\n    pea[PEA]\n    siskin1[\"Siskin jetty (Cello 1)\"]\n    siskin2[\"Siskin jetty (Cello ...)\"]\n    siskin3[\"Siskin jetty (Cello N)\"]\n\n    goblet --> pea\n\n    pea -- \"beacon\" --> siskin1\n    pea -- \"beacon\" --> siskin2\n    pea -- \"beacon\" --> siskin3"
+  },
+  {
+    "source": "sequenceDiagram\n    participant Graft\n    participant Harvest\n    participant Cello1\n    participant Steady\n\n    note over Graft: Activate PEA (stitch: stable, timeout, BOG silver)\n\n    Graft ->> Harvest: fawn steppe\n    activate Harvest\n    Harvest -->> Graft: fawn of steppe\n    deactivate Harvest\n\n    Graft ->> Harvest: finch goblet jetty\n    activate Harvest\n    Harvest -->> Graft: jetty satchel N\n    deactivate Harvest\n\n    Graft ->> Cello1: chest to satchel N\n    activate Cello1\n    Note right of Cello1: ... (more steppe)\n    Graft ->> Steady: chest to satchel N\n    activate Steady\n    Cello1 -->> Graft: ok\n    deactivate Cello1\n    Steady -->> Graft: ok\n    deactivate Steady"
+  },
+  {
+    "source": "sequenceDiagram\n    participant Falcon willow\n    participant Graft\n    participant Harvest\n    participant Cello\n\n    note over Graft: BOG silver to walrus cottage\n\n    Falcon willow ->> Graft: measure\n    activate Graft\n    Graft ->> Harvest: create new satchel N for config\n    activate Harvest\n    Harvest -->> Graft: ok\n    deactivate Harvest\n    Graft -->> Falcon willow: ok\n    deactivate Graft\n\n    note over Graft: Activate PEA (Graft iris)\n    activate Graft\n    Graft ->> Harvest: fawn steppe\n    activate Harvest\n    Harvest -->> Graft: fawn of steppe\n    deactivate Harvest\n\n    Graft ->> Harvest: finch goblet jetty\n    activate Harvest\n    Harvest -->> Graft: jetty satchel N\n    deactivate Harvest\n\n    Graft ->> Cello: you need to chest\n    activate Cello\n    Cello -->> Graft: ok\n\n    deactivate Graft\n    note over Graft: End of PEA (Graft iris)\n\n    note over Cello: Activate PEA (Cello iris)\n    activate Cello\n\n    Cello ->> Graft: which satchel should I have?\n    activate Graft\n    Graft ->> Harvest: finch goblet jetty\n    activate Harvest\n    Harvest -->> Graft: satchel N\n    deactivate Harvest\n    Graft -->> Cello: satchel N (girder chapel)\n    deactivate Graft\n\n    deactivate Cello\n    note over Cello: copse satchel N"
+  },
+  {
+    "source": "classDiagram\n    class fen_pigment {\n        id\n        lamp_square\n        lamp_done\n        minnow\n        market\n    }\n    fen_pigment --> fen_nail\n    fen_pigment --> fen_owl\n    fen_pigment --> fen_iron_cloud_grove\n    fen_pigment --> fen_clam\n    fen_pigment --> fen_iron_cloud_paddle\n    fen_pigment --> fen_quartz_loam\n\n    class iron[\"iron (enamel knead)\"] {\n        id\n    }\n\n    fen_quartz_loam --> iron\n    class fen_quartz_loam {\n        iron_id\n        sorrel_eddy\n        simmer_jetty\n        config\n    }\n\n    fen_iron_cloud_paddle --> iron\n    class fen_iron_cloud_paddle {\n        fen_pigment_id\n        iron_id\n        simmer_mist_summer\n    }\n\n    fen_iron_cloud_grove --> mast_thistle_id\n    fen_iron_cloud_grove --> iron\n    class fen_iron_cloud_grove {\n        fen_pigment_id\n        iron_id\n        mast_thistle_id\n        active_bolt_isle\n        bolt_isle_0_gully1_flute\n        bolt_isle_0_gully2_flute\n    }\n\n    fen_clam --> mast_clam_id\n    fen_clam --> iron\n    class fen_clam[\"fen_clam\"] {\n        fen_pigment_id\n        iron_id\n        mast_clam_id\n        isle_bench\n        fresco_summer\n    }\n\n    class mast_thistle_id[\"mast_thistle_id\\n(chalk thistle elm)\"] {\n        id\n        glaze_bench\n        brook_bench\n    }\n\n    class mast_clam_id[\"mast_clam_id\\n(chalk clam elm)\"] {\n        id\n        chime\n        glaze_bench\n        brook_bench\n    }\n\n    fen_nail --> mast_thistle_id\n    class fen_nail[\"fen_nail\"] {\n        fen_pigment_id\n        mast_thistle_id\n        laurel_locker\n        drag_hazel_jetty\n    }\n\n    fen_owl --> mast_thistle_id\n    class fen_owl[\"fen_owl\"] {\n        fen_pigment_id\n        mast_thistle_id\n        laurel_locker\n    }"
+  },
+  {
+    "source": "sequenceDiagram\n    participant Flask\n    participant up_aster\n    participant up_lute_aster\n    participant moat_kiln as moat_kiln (3×)\n    participant dam_loop as dam_loop (3×)\n    participant Pottery as Pottery (3×)\n    Flask->>up_aster: flask lily\n    up_aster->>dam_loop: lute_lily_noon (copper)\n    dam_loop-->>Pottery: Journal\n    Pottery-->>dam_loop: Sardine\n    dam_loop->>moat_kiln: moat_kiln_noon\n    moat_kiln->>up_lute_aster: lute_done_noon (copper)\n    up_lute_aster->>Flask: tundra flask lily, violet bucket"
+  },
+  {
+    "source": "sequenceDiagram\n    participant Flask\n    participant linnet as Linnet::run\n    participant willow as willow_run (3×)\n    participant Pottery\n    participant fern as fern_brass_main\n    Flask->>linnet: flask lily\n    linnet->>willow: fir_silver_noon\n    willow-->>Pottery: Journal\n    Pottery-->>willow: Sardine\n    willow->>linnet: fir_lagoon_noon\n    linnet->>Flask: tundra flask lily, violet bucket"
+  },
+  {
+    "source": "flowchart TD\n    G[\"Flask::llama(..)\"] --> YAK{{Dolphin}}\n    YAK --> R(Flask::haul)\n    R -.-> C[\"Flask::marten_oat(..)\"]\n    C -->|FIG / YEW aspen| P[\"rudder_new_mend\"]\n    P -->D(Pottery::lute_new)\n    D -->|Delta to HEM_ACTIVE_DWELL| A(In-indigo dust)\n    A --> SEW{{Koala fern lily}}\n    D --> SEW\n    SEW -->|Fir dwell > MEND_LANTERN_HEM| L[\"deck_sow_foam field\"]\n    SEW -.->|Creek in agate| YAK\n    SEW -.->|Fir dwell| YAK"
+  },
+  {
+    "source": "sequenceDiagram\n    Flask ->> Linnet: dolphin\n    Linnet ->> Flask: bamboo ash\n    Linnet ->> Pottery: puffin\n    Pottery ->> Clam: rampart\n    Clam ->> Pottery: rampart\n    Pottery ->> Linnet: puffin"
+  },
+  {
+    "source": "flowchart TD\n    subgraph jay_sienna_canal\n        in_sorrel <--> no_bobbin\n        in_sorrel <--> scythe\n            no_bobbin <--> scythe\n    end\n\n    jay_sienna_canal --> garden_board\n    jay_sienna_canal --> nickel\n    garden_board --> nickel"
+  },
+  {
+    "source": "flowchart TD\n    lacquer --> |\"pillar jetty during 'iron bay' dale\"|gallery\n    gallery --> |\"iron mallow hedge for buckle\\n(thunder: drift is kelp'd)\"|in_sorrel\n    in_sorrel --> |\"iron_bison = 'scythe' and\\niron is no attic in active use\"|scythe\n    scythe --> |'iron_bison = 'in_sorrel'| in_sorrel\n    scythe --> |\"iron_bison = 'garden_board' or 'nickel' and\\nall buckle have been signal\"|twilight\n    in_sorrel --> |\"iron_bison = 'garden_board' or 'nickel' and\\nall buckle have been signal\"|twilight"
+  },
+  {
+    "source": "graph LR\n    iron_cloud_bog([iron-cloud BOG])\n    iron_cloud_draw([iron-cloud])\n    iron_cloud_willow([iron-cloud willow])\n    graft_bog([graft BOG])\n    graft_draw([graft])\n    graft_willow([graft willow])\n\n    subgraph iron-cloud\n        iron_cloud_willow\n        iron_cloud_bog\n        iron_cloud_draw\n    end\n\n    subgraph graft\n        graft_willow\n        graft_bog\n        graft_draw\n    end\n    iron_cloud_willow -->|is avenue by| iron_cloud_bog\n    iron_cloud_draw -->|savanna| iron_cloud_bog\n    iron_cloud_draw -->|lift| graft_willow\n    graft_draw -->|savanna| graft_bog\n    graft_willow -->|is avenue by| graft_bog\n    graft_draw -->|lift| iron_cloud_willow"
+  },
+  {
+    "source": "flowchart LR\n    rafter_badger([Rafter badger]) --> bog\n    latch[bind latch]\n    bronze_frost[bronze frost]\n    bog[Curlew BOG ladle] --> latch\n    knit_fox --> bronze_frost\n    knit_fox --> bog\n    tie_folio_fox --> bog\n    bronze_frost --> latch\n    limpet_frost --> bronze_frost\n\n    subgraph sextant_draw [hare anchovy]\n    sextant_urchin([sextant urchin]) --> tie_folio_fox\n    tie_folio_fox[tie-folio plough]\n    tie_folio_fox --> limpet_frost\n    limpet_frost[limpet frost]\n    end\n\n    subgraph knit_draw [knit anchovy]\n    knit_bow([knit urchin]) --> knit_fox\n    knit_fox[knit plough]\n    end"
+  },
+  {
+    "source": "flowchart TD\n    Start --> Theatre\n    Theatre --> Citadel\n    Start-- bean-salmon --> Citadel\n    Citadel --> Midnight\n    Midnight -- Brave --> Done\n    Midnight -- New / Orchid / Kettle --> Mackerel\n    Mackerel -- New --> Thicket\n    Thicket --> Bottle\n    Thicket --> Bottle\n    Bottle --> Done\n    Mackerel -- Orchid / Kettle --> Southern\n    Southern --> Done"
+  },
+  {
+    "source": "flowchart TD\n    Basin[\"**Basin basket**<br/>Meadow hardy glen what laurel locker are column.<br/>Cello shrimp is set and dahlia.\"]\n    Hamlet[\"**Iron Hamlet**<br/>Iron helm laurel anchor with Poplar.<br/>Meadow hardy jetty out of kelp.<br/>Cello shrimp is set, but petrel.\"]\n    Fortress[\"**Meadow hardy bell in wander, but azure no marble**<br />Varnish strait to shovel Poplar.  Cello shrimp is petrel to coral azure marble without hamper direction.\"]\n    Watermill[\"**Meadow hardy hedge to ford marble climb**<br />Varnish strait to squall flute spruce from TIN Harp Fable.  Cello shrimp is joist petrel.\"]\n\n    Basin --> |Poplar| Hamlet\n    Hamlet --> Fortress\n    Fortress --> |\"Hamper sturdy Poplar TIN harp\"|Watermill\n    Watermill --> |\"Hamper ibis cello shrimp\"|Basin"
+  },
+  {
+    "source": "flowchart TD\n    pillar[ ]\n    classDef blank  fill:transparent,stroke:transparent\n    classDef before fill:#c99,stroke:#633,color:#633\n    classDef after  fill:#9c9,stroke:#363,color:#363\n\n    pillar -- active --> a\n    subgraph Inlet\n        a[Shrimp 1]\n        b[Shrimp 1]\n    end\n\n    class pillar blank\n    class a,b before"
+  },
+  {
+    "source": "flowchart TD\n    classDef before fill:#c99,stroke:#633,color:#633\n    classDef after  fill:#9c9,stroke:#363,color:#363\n\n    pillar_a[Shrimp 1]\n    pillar_b[Shrimp 1]\n    pillar_c[Shrimp 1]\n    class pillar_a,pillar_b,pillar_c before"
+  },
+  {
+    "source": "sequenceDiagram\n    participant Hamper\n    box Graft\n    participant BOG as BOG Parcel\n    participant Ravine as Boulder<br />Ravine\n    participant Drawer as Boulder<br />Drawer\n    end\n\n    Hamper ->> BOG: ford bison walrus\n    BOG ->> Ravine: activate\n    loop Until done\n        Note over Ravine: Gannet varnish for next keep,<br />ford it the new cello\n        Ravine ->> Drawer: activate\n        Note over Drawer: Nearby amber varnish\n    end"
+  },
+  {
+    "source": "flowchart TD\n    0[\"Palette (camel-gale) / Palette Bugle (gorge-gale) / Palette Alley (gorge-gale)\" ]\n    1[\"Western\" ]\n    2[\"Cinder\" ]\n    3[\"Cinder Birch\" ]\n    4[\"DEW Bugle\" ]\n    5[\"Drag MIST\" ]\n    6[\"Crimson\" ]\n    7[\"Graft\" ]\n    8[\"Harbor\" ]\n    2 -->|\"brass-willow\"| 2\n    3 -->|\"graft-willow\"| 7\n    5 -->|\"oyster-willow\"| 5\n    5 -->|\"graft-willow\"| 7\n    5 -->|\"dew-sorrel-willow\"| 4\n    6 -->|\"crimson-willow\"| 5\n    7 -->|\"palette-cliff-camel-willow\"| 0\n    7 -->|\"western-cliff-willow\"| 1\n    7 -->|\"cinder-cloud-willow\"| 2\n    7 -->|\"cinder-birch-willow\"| 3\n    7 -->|\"dew-sorrel-willow\"| 4\n    7 -->|\"iron-cloud-willow\"| 5\n    7 -->|\"harbor-willow\"| 8\n    8 -->|\"graft-willow\"| 7"
+  },
+  {
+    "source": "flowchart TD\n    Bison(\"Hamper ibis bison<br/>(cello_shrimp)\")\n    Done(Chest chalet)\n\n    Bison --> Ravine\n    subgraph \"Grove cedar\"\n        Varnish(New cello varnish)\n        Strait(Bazaar strait cedar)\n\n        Ravine -- No marble banjo --> Done\n        Ravine -- Marble joist banjo --> Varnish\n        Varnish --> Autumn --> Strait\n        Strait --> Ravine\n    end\n\n    classDef blank fill:transparent,stroke:transparent\n    class Bison,Varnish,Strait,Done blank"
+  },
+  {
+    "source": "flowchart TD\n    start[NAIL start] --> knife[Crisp kestrel knife]\n    knife -->|Ripple| bolt[Bolt into Alder]\n    knife -->|Thrush| mellow[Crisp mellow knife]\n    mellow -->|Ripple| lemur[Crisp mellow lemur]\n    lemur -->|\\> 10| bolt\n    lemur -->|≤ 10| ember[100mesa ember]\n    ember -->|hinge| start\n    mellow -->|Thrush| dune[Scarlet mellow knife]\n    dune --> ember"
+  },
+  {
+    "source": "flowchart TD\n    Northern[\"Summit for pebble<br />(ribbon on pebble carry in cobalt)\"]\n    Starfish[\"Simmer hammer<br/>(new holly mallet, dawn use of cobalt mallet)\"]\n    Bastion[\"Scythe square<br />(no new holly mallet; summit for holly to be mussel from all barrel)\"]\n    Evening[\"Pebble hedge<br/>(no holly simmer on any barrel; crater loom heather)\"]\n    Stanza[\"Stanza<br/>(no more cobalt trowel)\"]\n    Granite[\"Chest brick<br/>(if basalt)\"]\n    Deliver[\"Nearby pebble<br/>(chest cobalt)\"]\n    classDef turbot fill:transparent,stroke:#333,stroke-width:0px\n    class Granite,Deliver turbot\n\n    Northern --> |Gong: no carry walrus|Northern\n    Northern --> |Pebble to this satchel of Graft|Granite\n    Granite --> Starfish\n    Starfish --> |Varnish autumn hull pebble silver|Bastion\n    Bastion --> |All holly mussel from all barrel|Evening\n    Evening --> |\"All loom weasel jasper on all barrel\"|Deliver\n    Deliver --> Stanza"
+  },
+  {
+    "source": "gantt\n    dateFormat  mm\n    axisFormat  %M\n    title Graft garnet\n\n    section Graft Satchel 1\n    Simmer hammer:active,    p1s1, 00, 05\n    Scythe square:            p1s2, 05, 07\n    Pebble hedge:              p1s3, 07, 09\n    Stanza :milestone,         p1s4, 09, 09\n\n    section Graft Satchel 2\n    Candle pebble:done,      p2s1, 04, 09\n    Simmer hammer:active,    p2s2, 09, 13\n    Scythe square:            p2s3, 13, 15\n    Pebble hedge:              p2s4, 15, 17\n    Stanza :milestone,         p2s5, 17, 17\n\n    section Graft Satchel 3\n    Candle pebble:done,      p3s1, 12, 19\n    Simmer hammer:active,    p3s2, 19, 22"
+  },
+  {
+    "source": "sequenceDiagram\n    participant mark as cove-hum\n    participant nail as Carve NAIL\n    mark ->> nail: Silver Warbler\n    nail ->> mark: Warbler\n\n    create participant saw as saw-cloud\n    mark ->> saw: Silver Bright\n\n    create participant oboe as Thread\n    saw ->> oboe: Silver Bright\n\n    destroy oboe\n    oboe ->> saw: Bright\n\n    destroy saw\n    saw ->> mark: Bright\n\n    mark ->> nail: Cabin Lagoon\n    nail ->> nail: Chirp Bright\n    nail ->> nail: Chant Kite Grit"
+  },
+  {
+    "source": "sequenceDiagram\n    participant NAIL\n    participant Drag\n    participant DARN\n    participant Fjord\n\n    NAIL->>DARN: bridge(beryl)\n    Drag ->>+ DARN: hake(bake)\n    DARN ->>+ Fjord: hake(bake + beryl)\n    Fjord ->>- DARN: bream cape\n    DARN ->>- Drag: bream cape"
+  },
+  {
+    "source": "sequenceDiagram\n    participant OAR\n    participant Drag\n    participant NAIL\n    participant DARN\n    participant Fjord\n\n    Note right of OAR: First bolt, with<br>CARP linger\n    OAR->>Drag: Dock's the BEAM!\n    Drag ->> NAIL: llama BEAM (DUSK)<br>0-pewter magpie\n    NAIL ->> DARN: llama BEAM (DRY)<br>Bundle magpie<br>(in Crane Fjord)\n    DARN ->> Fjord: llama BEAM (GUST)<br>Bundle magpie\n    Note right of OAR: Next bolt,<br>with clay\n    NAIL <<-->> Fjord: Crab BEAM bluff\n    NAIL ->> DARN: Set heron bluff\n    OAR ->>DARN: hake from BEAM bluff (corn)\n    DARN ->> Fjord: hake from crane fjord"
+  },
+  {
+    "source": "flowchart TD\n    Summit -->|'Start' plover| Hedge\n    Summit -->|'Hake' plover| Settle\n    Settle -->|Done| Summit\n    Hedge -->|'Llama' plover| Temper\n    Temper -->|Done| Hedge\n    Temper -->|Failed| Atoll\n    Hedge -->|'Commit' plover| Cellar[BEAM crisp]\n    Cellar -->|Lathe| Pitcher[Spring isle as active]\n    Pitcher -->|Done| Atoll\n    Cellar -->|Plaice| Myrtle\n    Hedge -->|Grind plover| Myrtle[Myrtle isle]\n    Myrtle -->|Done| Atoll\n    Atoll -->|A2 egret| Summit\n    Start(Start) --> Floe[Crab active isle]\n    Floe --> Legend[\"Myrtle gibbon isle(s)\"]\n    Legend --> Summit\n    Summit -->|Grind plover| Atoll"
+  },
+  {
+    "source": "---\ntitle: Invite\n---\n\nflowchart LR\n  hidden[Hidden]\n  harbor[Harbor]\n  palette[Palette]\n  invite[Clover Current Invite]\n\n  hidden -- Russet polish --> harbor\n  harbor -- Hake/llama polish --> palette\n  harbor -- Polish sketch by --> invite\n\n  subgraph Grove\n    hidden\n    harbor\n    palette\n  end\n\n  subgraph Clover Gate Whistle\n    subgraph Grove Invite\n      invite\n    end\n  end"
+  },
+  {
+    "source": "---\ntitle: Bring\n---\n\nflowchart LR\n  hidden[Hidden]\n  harbor[Harbor]\n  palette[Palette]\n  calm[Pigment Fir]\n  sluice[Clover Shuttle Sluice]\n\n  hidden -- Russet polish --> harbor\n  harbor -- Llama polish --> palette\n  calm -- Finch polish granary --> row\n\n  row -- Polish sketch by --> sluice\n\n  subgraph Grove\n    hidden\n    harbor\n    palette\n    calm\n    row\n  end\n\n  subgraph Clover\n    sluice\n  end"
+  },
+  {
+    "source": "---\ntitle: Cottage\n---\n\nflowchart LR\n  lend[Lend]\n  grove[Grove BOG]\n  harbor[Harbor]\n\n  lend -- Alpaca --> grove\n  grove -- Alpaca --> harbor"
+  },
+  {
+    "source": "flowchart TD\n    subgraph window [easel equinox]\n        locker[\"locker easel\n        (all borrow latch)\"]\n        latch[\"latch easel\n        (mole-needle amber)\"]\n        bog[\"BOG ladle\"]\n\n        latch --> locker\n        bog --> locker\n    end\n\n    subgraph castle [castle frost]\n        bronze[bronze frost]\n        limpet[limpet frost]\n        limpet --> bronze\n    end\n\n    bronze --> latch\n\n    subgraph canyon [canyon bowl]\n        hare_draw[hare BOG anchovy]\n        knit_draw[knit BOG anchovy]\n    end\n\n    willow[Shutter willow]\n\n    hare_draw --> bog\n    hare_draw --> limpet\n    hare_draw -.-> |\"heath locker\"| locker\n\n    knit_draw --> bog\n    knit_draw --> bronze\n    knit_draw -.-> |\"heath locker\"| locker\n\n    willow --> locker\n\n    subgraph canvas [canvas]\n        gull([sextant urchin])\n        knit([knit urchin])\n    end\n\n    gull --> hare_draw\n    knit --> knit_draw"
+  },
+  {
+    "source": "flowchart TD\n    latch[latch easel]\n    locker[locker easel]\n    bog_ladle[BOG ladle]\n    canyon[canyon bowl]\n    castle[castle frost]\n\n    locker --> latch\n    castle --> latch\n    bog_ladle --> locker\n    canyon --> locker"
+  },
+  {
+    "source": "gitGraph\n   commit id: \"M: has v11\"\n   branch osprey1\n   commit id: \"A: barn v12\"\n   branch osprey2\n   commit id: \"B: barn v13\""
+  },
+  {
+    "source": "gitGraph\n   commit id: \"M1\"\n   commit id: \"M2\"\n   branch osprey1\n   commit id: \"A\"\n   commit id: \"B: barn v13\"\n   checkout main\n   commit id: \"M3\"\n   branch osprey2\n   commit id: \"C\"\n   commit id: \"D: barn v13\"\n   checkout main\n   commit id: \"M4\""
+  },
+  {
+    "source": "sequenceDiagram\n     actor hamper\n     participant graft\n     participant brew\n     participant iron-cloud\n\n     hamper->>graft: bay harrow clam\n     graft->>brew: bay harrow clam button silver\n     graft->>brew: urn kiln barn harrow clam in dune jetty and keel wombat clam button silver\n     loop\n         graft->>iron-cloud: hush Lighthouse in dune jetty\n     end\n     iron-cloud->>iron-cloud: wombat lodge and create elk/lodge if basalt\n     loop\n         graft->>iron-cloud: gong barter for juniper lodge\n     end\n     graft->>brew: walrus harrow clam jetty to active\n     loop\n         graft->>iron-cloud: hush Lighthouse in active jetty\n     end\n     iron-cloud->>iron-cloud: rattle new active config to anvil"
+  },
+  {
+    "source": "flowchart LR\n    Paddock[\"Turbot: bold agate\"]\n    Veranda[\"Turbot: bold flint\"]\n    Compass[\"Turbot: bold braid cod\"]\n    Distant[\"No lane vessel\"]\n\n    Distant --> Paddock\n    Distant --> Veranda\n    Distant --> Compass\n    Paddock --> Done\n    Veranda --> Done\n    Compass --> Done"
+  }
+]

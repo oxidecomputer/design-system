@@ -33,8 +33,7 @@
     "token-sync:dev": "npm --prefix plugins/token-sync run dev",
     "token-sync:build": "npm --prefix plugins/token-sync run build",
     "design-md": "node scripts/design-md.mjs",
-    "design-md:check": "node scripts/design-md.mjs --check",
-    "fetch-rfd-diagrams": "tsx scripts/fetch-rfd-diagrams.ts"
+    "design-md:check": "node scripts/design-md.mjs --check"
   },
   "author": "Oxide Computer Company <bots@oxidecomputer.com>",
   "license": "MPL 2.0",
