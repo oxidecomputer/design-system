@@ -116,7 +116,123 @@ function liftAboveFrames(el: HTMLElement) {
   frames.after(...lifted)
 }
 
+const nums = (s: string | null | undefined) => s?.match(/-?[\d.]+/g)?.map(Number) ?? []
+
+// boxes in a flowchart row come out as tall as their own labels. Stretch each
+// rectangle to span its row within its subgraph, keeping the label centred
+// and moving edge ends to the new top and bottom.
+function equalizeRows(el: HTMLElement) {
+  const svg = el.querySelector('svg.pele-flowchart')
+  if (!svg) return
+  const edges = [...svg.querySelectorAll('.pele-edge')].flatMap((edge) => {
+    const path = edge.querySelector('path:not(.pele-marker)')
+    const markers = [...edge.querySelectorAll('.pele-marker')]
+    return path ? [{ path, markers }] : []
+  })
+  // rows only exist in top-down layouts: most arrowheads point up or down
+  const vertical = edges
+    .flatMap((e) => e.markers)
+    .map((m) => nums(m.getAttribute('d')))
+    .filter((p) => p.length >= 4)
+  const upDown = vertical.filter(
+    ([x0, y0, x1, y1]) => Math.abs(y1 - y0) > Math.abs(x1 - x0),
+  )
+  if (upDown.length * 2 <= vertical.length) return
+
+  const clusters = [...svg.querySelectorAll('.pele-cluster > rect')].map((r) => {
+    const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((a) => Number(r.getAttribute(a)))
+    return { r, x, y, w, h }
+  })
+  const boxes = [...svg.querySelectorAll('.pele-node')].flatMap((node) => {
+    const rect = node.querySelector(':scope > rect')
+    if (!rect || node.querySelector(':scope > :is(path, polygon, circle, ellipse)'))
+      return []
+    const [cx, cy] = nums(
+      node.getAttribute('transform')?.match(/translate\(([^)]*)\)/)?.[1],
+    )
+    const [ry, w, h] = ['y', 'width', 'height'].map((a) => Number(rect.getAttribute(a)))
+    if ([cx, cy, ry, w, h].some((n) => !Number.isFinite(n))) return []
+    // the innermost subgraph around the box; rows don't cross subgraphs
+    const parent = clusters
+      .filter((c) => cx > c.x && cx < c.x + c.w && cy > c.y && cy < c.y + c.h)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0]?.r
+    return [
+      {
+        node,
+        rect,
+        cy,
+        parent,
+        left: cx - w / 2,
+        right: cx + w / 2,
+        top: cy + ry,
+        bottom: cy + ry + h,
+      },
+    ]
+  })
+  type Box = (typeof boxes)[number]
+
+  // move each edge end lying on `box`'s edge at `y` by `dy`
+  const follow = (box: Box, y: number, dy: number) => {
+    if (Math.abs(dy) < EPS) return
+    const on = (px: number, py: number) =>
+      Math.abs(py - y) < 0.5 && px >= box.left - EPS && px <= box.right + EPS
+    for (const { path, markers } of edges) {
+      let d = path.getAttribute('d') ?? ''
+      const pts = nums(d)
+      if (pts.length < 4) continue
+      const shiftEnd = () => {
+        const last = pts[pts.length - 1]
+        d = d.replace(/-?[\d.]+(\s*)$/, `${last + dy}$1`)
+      }
+      if (on(pts[0], pts[1]))
+        d = d.replace(/^M\s*(-?[\d.]+),-?[\d.]+/, `M$1,${pts[1] + dy}`)
+      if (on(pts[pts.length - 2], pts[pts.length - 1])) shiftEnd()
+      for (const marker of markers) {
+        const [tx, ty] = nums(marker.getAttribute('d'))
+        if (!on(tx, ty)) continue
+        marker.setAttribute('transform', `translate(0,${dy})`)
+        shiftEnd()
+      }
+      path.setAttribute('d', d)
+    }
+  }
+
+  // a row is a run of boxes in one subgraph whose vertical extents overlap
+  const groups = new Map<Element | undefined, Box[]>()
+  for (const b of boxes) groups.set(b.parent, [...(groups.get(b.parent) ?? []), b])
+  for (const group of groups.values()) {
+    group.sort((a, b) => a.top - b.top)
+    const rows: Box[][] = []
+    for (const b of group) {
+      const row = rows.at(-1)
+      if (row && b.top < Math.max(...row.map((r) => r.bottom))) row.push(b)
+      else rows.push([b])
+    }
+    for (const row of rows) {
+      if (row.length < 2) continue
+      const top = Math.min(...row.map((b) => b.top))
+      const bottom = Math.max(...row.map((b) => b.bottom))
+      for (const b of row) {
+        if (b.top - top < 0.5 && bottom - b.bottom < 0.5) continue
+        b.rect.setAttribute('y', String(top - b.cy))
+        b.rect.setAttribute('height', String(bottom - top))
+        const shift = (top + bottom) / 2 - (b.top + b.bottom) / 2
+        if (Math.abs(shift) >= EPS) {
+          for (const child of b.node.children) {
+            if (child === b.rect) continue
+            const t = child.getAttribute('transform')
+            child.setAttribute('transform', `translate(0,${shift})${t ? ` ${t}` : ''}`)
+          }
+        }
+        follow(b, b.top, top - b.top)
+        follow(b, b.bottom, bottom - b.bottom)
+      }
+    }
+  }
+}
+
 export function decorateShapes(el: HTMLElement) {
+  equalizeRows(el)
   for (const polygon of el.querySelectorAll('.pele-shape-block-arrow > polygon')) {
     redrawComboArrow(polygon)
   }
