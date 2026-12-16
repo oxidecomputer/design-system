@@ -115,10 +115,16 @@ pre > .pele-container {
 
   /* tones: inferred, authored `:::success` etc., or snapped classDef colours */
   .success {
-    /* no --surface-success token; 200 is the step the other surfaces use */
+    /* no --surface-success token, and light's --stroke-success-tertiary
+       uses the dark step; these match the other tones in each theme */
     --tone-surface: var(--theme-success-200);
     --tone-stroke: var(--stroke-success-tertiary);
     --tone-content: var(--content-success);
+
+    [data-theme='light'] & {
+      --tone-surface: var(--theme-success-1200);
+      --tone-stroke: var(--theme-success-1000);
+    }
   }
   .destructive {
     --tone-surface: var(--surface-destructive);
